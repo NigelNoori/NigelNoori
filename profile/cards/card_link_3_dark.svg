@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="80" viewBox="0 0 410 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Email nigelnoori@gmail.com">
+<style>
+@font-face{font-family:JM;src:url(data:font/woff2;base64,d09GMgABAAAAAATsAAsAAAAACUQAAASfAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgQQRCAqIcIclCyQAATYCJANEBCAFhCYHIBuUB1GUzVGQ7GeB3fhSFAclkYPioGmmYTjaLAww7jXehFpjG7+7iOD5NXPe31xgN0mJDsnVEqAqC5m4Q6GLwlWRrzAkiYy4TO/m+0IqJhEVovKJGkT8gNRMN1871bdet/roUzdxy9tnJWVTlX9mko1hjqvyvx1gaU3tp2XjAHWFrKrTVVdEGIESgHKWQBWMGJCcsSRchbIbdDcpWF8zKKULlCPGk+ZSGgCH7evjGlAEDECixhYOL3RoF40GHoJ+ePZvCZQW40g/oDz5QiCNQu/QbwISMqxGFXBejfMYsN4sVFX9JGAuFTWYhpYBvCOduO7fZd+krrrisksuuuBcFIgvREfLaFdAmB7EVj0U94j3QhN1MCokmU8dggWSwOPXu4vu9bWeZt4cWdNsrq6PN+tFV0MdwlLr2bkXbX4uCp52c707z8ebv1Ie+VOcm2dEPre09s0xiEq6Q2fza8+igdbdwaHiA2DsI/Uu6DNdajDpONPZwEMn4nx+BbnuHCiiKLWQX9rB2F7vjCiyPBqp0JCSHA2XWVEougLTk7nEMnoc6flOzNohn/OWdITjBQek261LF9tNC+cOGh0dl0ebqBLBcti0dBmihAxLypNT2gbZCpDShUvztfX0lM8prXLX/ix33r1EAu/HT4w7wbgAAv7WErViSCkOjAnUN4Sdker7ikvj4H48j7ZLyXUZFMITBlnAHrJqQ1dEqEjy1OYaunpQPVUNvyxaIjEolWXZdDqj2245bXE7jDqbnpmFUiQGhLXKKrKxrbGKrNjKSnUBrqZVZpfboIA55ewkJxF9FQDLdtrdZrPdbQNXXiHnpXGxgpKhDkMqY6LSKZLFSi9hDGmHUCnDidXLmVksndVlaVkAr05vsek26p4QJE492XYXmfziNQI2HEzG3V/vI4usjCTtBgJMo2Ef5JzOYS2+TqlN5qgtYeu1+HX6j+5N3wde+lPqpu5HAvnRbItSDxitsQqWxrNVq8Wu0cEuuAiElRpJNDe1CBxFCby1qUkS1YjRboOPwdBjNDggghOC4Wi2BaEBM5zM10vSrHTNyGh2zC2vsZ8NsZ+PmH+O+cyeV4mNbue2dHz34XOb8G3b8JnhRNbvS6Y8pN8Vhfml/ZA7Ec9EszWiGUfbeKEfYIg5R4Qj0SUO57KIFB4Bwhn62PIVCJ2OrFg+BqBRMBEVy1MDgARngTRFnSyQjs27e8b2pTTT9L06M/sLX6fE/4Lv72pXf+uXHqf/pYOAsokJ/iBTujBA6eQkCxa66RUpDbISUHBAWh9P9AkIK8Ckz3fDEAC8+yYxsLSIghVxT99uEwRbm1meiktZX6mGdzGLs0O3b+yk6Tc7s8UNdsm0TewuZwjUZTgucAiGZIeraOkjhAxYekAM6aY1jHQvhEvC4AitofFpFCSUZNSMaEikuooR8gw0t5lDSDQ8q8hJ6EioSGiJqaHUqvgHG2lcAG3hUUflZ2e89sLK8g982GFgaC1cS0MT+UitLHDTxBuAreDK6mhX9UAbprZUa/sQxLSDr5NAyZYPkYYIBlJSDa3B9EiVZMF+Az3SA7YrfW6Uj8oVrYNRAAIA) format('woff2');font-weight:400;font-style:normal}
+.s{animation:squareIn 12s ease-in-out infinite}.c{animation:clear 12s ease-in-out infinite}
+@keyframes squareIn{0%{opacity:0;transform:scale(.15)}29.166%{opacity:1;transform:scale(1)}87.5%{opacity:1;transform:scale(1)}95.833%{opacity:0;transform:scale(.15)}100%{opacity:0;transform:scale(.15)}}
+@keyframes clear{0%,87.5%{opacity:1}95.833%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.s,.c{animation:none!important}}
+text{font-family:JM,'JetBrains Mono',monospace}
+</style>
+<rect x="0" y="0" width="410" height="80" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+<rect class="s" style="animation-delay:0.04s" x="0" y="0" width="410" height="80" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+
+<text x="70" y="34" fill="#FBF3EC" font-size="15">Email</text>
+<text x="70" y="58" fill="#A98F8B" font-size="13">nigelnoori@gmail.com</text>
+<rect x="378" y="24" width="8" height="32" rx="2" fill="#E1141A"/></svg>

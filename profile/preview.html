@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nigel Profile Card Preview</title>
+  <style>
+    :root{color-scheme:light dark}*{box-sizing:border-box}
+    body{margin:0;background:#fff;color:#1e0b0c;font-family:JetBrains Mono,monospace}
+    body.dark{background:#0d0808;color:#fbf3ec}
+    .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fbf3ec;border-bottom:1px solid #ead3cc}
+    body.dark .toolbar{background:#140a0b;border-color:#2e1a1c}
+    button{border:1px solid #ead3cc;border-radius:3px;padding:8px 12px;background:#fbf3ec;font:inherit}body.dark button{border-color:#2e1a1c;background:#140a0b;color:#fbf3ec}
+    main{max-width:1280px;margin:20px auto;padding:0 12px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,49%));justify-content:space-between;gap:16px 0}.row.projects{gap:16px}.links{display:grid;grid-template-columns:repeat(3,minmax(0,32%));justify-content:space-between}.card{margin:8px 0}.card img,.card picture{display:block;width:100%}.links img{width:100%}details{margin-top:24px;border:1px solid #ead3cc;padding:12px}body.dark details{border-color:#2e1a1c}
+    @media(max-width:700px){.row,.links{grid-template-columns:1fr}.links{gap:8px}.links img{max-width:410px}}
+  </style>
+</head>
+<body>
+  <div class="toolbar"><strong>NIGEL / CARD PREVIEW</strong><button id="theme">Toggle light/dark</button></div>
+  <main>
+    <div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_header_dark.svg"><img alt="Nigel profile header" src="cards/card_header_light.svg"></picture></div>
+    <div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_about_dark.svg"><img alt="Git log about Nigel" src="cards/card_about_light.svg"></picture></div>
+    <div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_stack_dark.svg"><img alt="Nigel technology stack" src="cards/card_stack_light.svg"></picture></div>
+    <div class="row"><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_stats_dark.svg"><img alt="GitHub statistics" src="cards/card_stats_light.svg"></picture></div><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_languages_dark.svg"><img alt="Programming language breakdown" src="cards/card_languages_light.svg"></picture></div></div>
+    <div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_streak_dark.svg"><img alt="GitHub contribution streak" src="cards/card_streak_light.svg"></picture></div>
+    <div class="row projects"><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_project_1_dark.svg"><img alt="Oculon Studio project" src="cards/card_project_1_light.svg"></picture></div><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_project_2_dark.svg"><img alt="Epsilondot project" src="cards/card_project_2_light.svg"></picture></div><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_project_3_dark.svg"><img alt="Cinematic portfolio project" src="cards/card_project_3_light.svg"></picture></div><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_project_4_dark.svg"><img alt="VPS DevOps tools project" src="cards/card_project_4_light.svg"></picture></div></div>
+    <div class="links"><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_link_1_dark.svg"><img alt="GitHub link" src="cards/card_link_1_light.svg"></picture></div><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_link_2_dark.svg"><img alt="LinkedIn link" src="cards/card_link_2_light.svg"></picture></div><div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_link_3_dark.svg"><img alt="Email link" src="cards/card_link_3_light.svg"></picture></div></div>
+    <div class="card"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/card_footer_dark.svg"><img alt="Git push status" src="cards/card_footer_light.svg"></picture></div>
+    <details open><summary>Local instructions</summary><p>Run <code>node profile/fetch.mjs &amp;&amp; node profile/render.mjs</code>, then open this page locally.</p></details>
+  </main>
+  <script>
+    const button=document.querySelector('#theme');
+    button.addEventListener('click',()=>document.body.classList.toggle('dark'));
+  </script>
+</body>
+</html>

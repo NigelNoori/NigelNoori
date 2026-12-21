@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="80" viewBox="0 0 410 80" preserveAspectRatio="xMidYMid meet" role="img" aria-label="LinkedIn nigelnoori">
+<style>
+@font-face{font-family:JM;src:url(data:font/woff2;base64,d09GMgABAAAAAAQYAAsAAAAAB+wAAAPLAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAdBEICoY0hR4LIAABNgIkAzwEIAWEJgcgG3UGyJ4B7uSImzmNjeedQgnpkWP2JHw+Cp7n92ude8ffQ7R5hhCJJDNN9iGJNuoQkmqosPtn3brJj2u+7yNIGqQjKiHecVrOZcgeLdhvxFDYsZyfG/PAc8z+qnVADTjaLJpGpSOIel4BfgYjvep/AP/2P385vdfm4vCTRJFnUZ01Jg3ai/Yi2ZyOxXNqGqVbI27Q3eRAnc2AN1gjm/igW60ByHfDZYIu4AEUIY5dXCmvgRC8IQMJ/fnnwnuQzQyYur98CFrQb0CGeaDAA5LMEMiY1bLPphleGaISBBKsb4T8iwEiT+8ZdjSnvtzdXAPOLk4JMIn6VywggbTv4gDfITWAGBC1UEkR818iUDQGJO1PjtkK7Y9Zjo6R49aTolbE+oxEY8IWSrPeMa3bTyLzD+1KJNOWpBNkxITdqpXPss0Ds3wLzt24dwSiOBEc+DDdfnDrorXWpTLQ0d0Xqd5UaPbiE7PjmjoGriDS4/AYidazeUlwta2pXa4yRK/Bhwxe58pKDfa9gxFNerYV6AOqwXGrDkycbcAE5olqsfyKYDe9rnAue0dPTU9zy+SU7jypW4yNYCVR1jZovWzPB3lXxkmnZDpc+9T1TnUWOw4mLe6g65mLjLVY/wfC/m9ZCWaKSncksDLj7eiNTQ9bMTiDIZvOc6xTW8wdz3zKZ1/dF3I6ycW88OKg7KwunNVNVT0jhQZ7kem1aIsZFO1J83i6ufZYXuxUN48cT8RWl9dy3YLuBoqj9ws7ZQn3rAzzqdvCx+/du3Pn6fj5z95X081SIfTjuizvPlRCezmNQg1PdeXb3XlGqJAa63b5TBZP0NOC0zFuQpFvYIXwvELwDZkqbNru83oeeRpeu82f8+CEMC7U8HRHvtNTaohtdU196bzd6V97q2tVdv+BnEqVO7A/C9MFFkBATLAbUEAl0KpnCQHaS/qwv/vcHJvzdTHn+QTwypx8AXjzpH37n/Vj/es9AH5mRPDX5DqeoKnHNyT7tthgDTUJGO5AGQpQIReBgQOSxjCMfwTw70BAbOCUIQ/xEyjUQ0BAXREVDgGXEseRSPETqRgfkEeOPeSV7QbyqXBK4IfXAfIIKB+CgQ0pkkaGRs7KEUjO62MQJQJCgaf+I0TnHD0NIzuEokSM86gRGTZEISdcoHWOxTkG55idZcQzYp28WIY4C5R8VatifOzPTm5kfqHAH/Uau4zAJPLzBTqEIzVS6ICQxZN7ZRAjXQJuay+v8yjZCFk03QkyihpT2KipSfDk485jncMZGVBfUKn6u4aTZvjc/RfoAAIAAA==) format('woff2');font-weight:400;font-style:normal}
+.s{animation:squareIn 12s ease-in-out infinite}.c{animation:clear 12s ease-in-out infinite}
+@keyframes squareIn{0%{opacity:0;transform:scale(.15)}29.166%{opacity:1;transform:scale(1)}87.5%{opacity:1;transform:scale(1)}95.833%{opacity:0;transform:scale(.15)}100%{opacity:0;transform:scale(.15)}}
+@keyframes clear{0%,87.5%{opacity:1}95.833%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.s,.c{animation:none!important}}
+text{font-family:JM,'JetBrains Mono',monospace}
+</style>
+<rect x="0" y="0" width="410" height="80" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+<rect class="s" style="animation-delay:0.02s" x="0" y="0" width="410" height="80" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
+
+<text x="70" y="34" fill="#FBF3EC" font-size="15">LinkedIn</text>
+<text x="70" y="58" fill="#A98F8B" font-size="13">nigelnoori</text>
+<rect x="378" y="24" width="8" height="32" rx="2" fill="#9A1218"/></svg>

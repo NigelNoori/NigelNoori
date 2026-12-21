@@ -1,0 +1,86 @@
+{
+  "user": {
+    "username": "NigelNoori",
+    "name": "Nigel",
+    "role": "Full Stack Developer",
+    "location": "Calgary, Canada",
+    "tagline": "Full Stack Developer | Calgary, Canada",
+    "subline": "Oculon Studio • Cinematic Sites • Backend Systems"
+  },
+  "about": [
+    {
+      "subject": "feat",
+      "message": "currently working on my own business building web & agents for Calgary businesses at Oculon Studio",
+      "hash": "a91f3c7",
+      "date": "HEAD -> main",
+      "indicator": "HEAD -> main"
+    },
+    {
+      "subject": "perf",
+      "message": "leveling up backend skills (Server, VPS, VM, Terminal, Bash, Linux, Docker)",
+      "hash": "7d2b4e1",
+      "date": "Dec 18"
+    },
+    {
+      "subject": "build",
+      "message": "launched responsive site for Epsilondot, a student clothing brand in Calgary",
+      "hash": "c84a9d2",
+      "date": "Sep 26"
+    }
+  ],
+  "stack": [
+    "JavaScript", "TypeScript", "Node.js", "Next.js", "React", "Three.js", "GSAP", "Tailwind CSS",
+    "Express", "PostgreSQL", "Redis", "Docker", "Linux", "Bash", "Nginx", "Git"
+  ],
+  "projects": [
+    {
+      "name": "oculon-studio",
+      "description": "Custom web experiences & AI agents for Calgary businesses",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Tailwind", "AI-Agents"]
+    },
+    {
+      "name": "epsilondot",
+      "description": "Responsive clothing brand platform for university & college students",
+      "language": "React",
+      "tags": ["Node.js", "Tailwind", "Express"]
+    },
+    {
+      "name": "cinematic-portfolio",
+      "description": "Interactive 3D cinematic portfolio with immersive motion",
+      "language": "JavaScript",
+      "tags": ["Three.js", "GSAP", "WebGL"]
+    },
+    {
+      "name": "vps-devops-tools",
+      "description": "Automation scripts for VPS, VM provisioning, Bash, & server management",
+      "language": "Shell",
+      "tags": ["Bash", "Linux", "Docker"]
+    }
+  ],
+  "links": [
+    { "name": "GitHub", "label": "NigelNoori", "url": "https://github.com/NigelNoori" },
+    { "name": "LinkedIn", "label": "nigelnoori", "url": "https://www.linkedin.com/in/nigelnoori" },
+    { "name": "Email", "label": "nigelnoori@gmail.com", "url": "mailto:nigelnoori@gmail.com" }
+  ],
+  "sampleData": {
+    "commits": 438,
+    "pullRequests": 42,
+    "issues": 27,
+    "stars": 86,
+    "repos": 18,
+    "followers": 12,
+    "languages": [
+      { "name": "TypeScript", "percent": 38, "color": "#3178C6" },
+      { "name": "JavaScript", "percent": 29, "color": "#F7DF1E" },
+      { "name": "CSS", "percent": 14, "color": "#663399" },
+      { "name": "Shell", "percent": 10, "color": "#89E051" },
+      { "name": "Python", "percent": 6, "color": "#3776AB" },
+      { "name": "Other", "percent": 3, "color": "#7A5E5A" }
+    ],
+    "longestStreak": 18,
+    "currentStreak": 7,
+    "totalContributions": 1248,
+    "contributionDays": []
+  }
+}
