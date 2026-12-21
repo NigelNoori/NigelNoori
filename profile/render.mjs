@@ -86,10 +86,9 @@ function baseSvg(width, height, palette, body, text) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeXml(text)}">
 <style>
 ${fontFacePromiseCache[text] || ""}
-.s{animation:squareIn 12s ease-in-out infinite}.c{animation:clear 12s ease-in-out infinite}
-@keyframes squareIn{0%{opacity:0;transform:scale(.15)}29.166%{opacity:1;transform:scale(1)}87.5%{opacity:1;transform:scale(1)}95.833%{opacity:0;transform:scale(.15)}100%{opacity:0;transform:scale(.15)}}
-@keyframes clear{0%,87.5%{opacity:1}95.833%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.s,.c{animation:none!important}}
+.s{animation:squareFade 12s ease-in-out infinite}
+@keyframes squareFade{0%{opacity:0}29.166%{opacity:1}87.5%{opacity:1}95.833%{opacity:0}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.s{animation:none!important}}
 text{font-family:JM,'JetBrains Mono',monospace}
 </style>
 <rect x="0" y="0" width="${width}" height="${height}" rx="3" fill="${face}" stroke="${palette.border}" stroke-width="2"/>
