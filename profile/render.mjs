@@ -86,8 +86,8 @@ function baseSvg(width, height, palette, body, text) {
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeXml(text)}">
 <style>
 ${fontFacePromiseCache[text] || ""}
-.s{animation:squareFade 12s ease-in-out infinite}
-@keyframes squareFade{0%{opacity:0}29.166%{opacity:1}87.5%{opacity:1}95.833%{opacity:0}100%{opacity:0}}
+.s{animation:squareFade 6s ease-in-out infinite}
+@keyframes squareFade{0%{opacity:.22}16.66%{opacity:1}83.33%{opacity:1}95%{opacity:.22}100%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.s{animation:none!important}}
 text{font-family:JM,'JetBrains Mono',monospace}
 </style>
@@ -235,16 +235,17 @@ function statsBody(p) {
     ["Repos", data.repos]
   ];
   const max = Math.max(...values.map(([, value]) => value), 1);
-  let body = `<text x="36" y="42" fill="${p.text}" font-size="20">GITHUB STATS</text>`;
+  let body = `<text x="36" y="42" fill="${p.text}" font-size="20">GITHUB STATS</text>
+<rect x="36" y="58" width="558" height="2" rx="1" fill="${p.border}"/>`;
   values.forEach(([label, value], index) => {
     const x = 55 + index * 112;
-    const scaled = Math.max(2, Math.log10(value + 1) / Math.log10(max + 1));
-    const blocks = Math.round(scaled * 8);
+    const scaled = Math.log10(value + 1) / Math.log10(max + 1);
+    const blocks = Math.max(1, Math.min(8, Math.round(scaled * 8)));
     for (let block = 0; block < blocks; block += 1) {
-      body += `<rect class="s" ${stagger(index * 10 + block, index, block)} x="${x}" y="${245 - block * 24}" width="70" height="18" rx="2" fill="${p.levels[Math.min(4, Math.floor(block / 2))]}"/>`;
+      body += `<rect class="s" ${stagger(index * 10 + block, index, block)} x="${x}" y="${260 - block * 22}" width="70" height="16" rx="2" fill="${p.levels[Math.min(4, Math.floor(block / 2))]}"/>`;
     }
-    body += `<text x="${x + 35}" y="${245 - blocks * 24 - 10}" fill="${p.text}" font-size="17" text-anchor="middle">${value}</text>
-<text x="${x + 35}" y="286" fill="${p.secondary}" font-size="13" text-anchor="middle">${label}</text>`;
+    body += `<text x="${x + 35}" y="${260 - blocks * 22 - 10}" fill="${p.text}" font-size="17" text-anchor="middle">${value}</text>
+<text x="${x + 35}" y="300" fill="${p.secondary}" font-size="13" text-anchor="middle">${label}</text>`;
   });
   return body;
 }
