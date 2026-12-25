@@ -6,10 +6,16 @@
 @keyframes squareFade{0%{opacity:.22}16.66%{opacity:1}83.33%{opacity:1}95%{opacity:.22}100%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.s{animation:none!important}}
 text{font-family:JM,'JetBrains Mono',monospace}
+.heading{font-family:JM,'JetBrains Mono',monospace;font-size:22px;font-weight:700;letter-spacing:.8px}
+.title{font-family:JM,'JetBrains Mono',monospace;font-size:18px;font-weight:700;letter-spacing:.2px}
+.body{font-family:JM,'JetBrains Mono',monospace;font-size:15px;font-weight:400}
+.detail{font-family:JM,'JetBrains Mono',monospace;font-size:13px;font-weight:400}
+.caption{font-family:JM,'JetBrains Mono',monospace;font-size:12px;font-weight:400}
+.metric{font-family:JM,'JetBrains Mono',monospace;font-size:28px;font-weight:700}
 </style>
 <rect x="0" y="0" width="410" height="80" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
 <rect class="s" style="animation-delay:0.04s" x="0" y="0" width="410" height="80" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
 
-<text x="70" y="34" fill="#FBF3EC" font-size="15">Email</text>
-<text x="70" y="58" fill="#A98F8B" font-size="13">nigelnoori@gmail.com</text>
+<text class="body" x="70" y="34" fill="#FBF3EC" font-size="16">Email</text>
+<text class="detail" x="70" y="58" fill="#A98F8B" font-size="13">nigelnoori@gmail.com</text>
 <rect x="378" y="24" width="8" height="32" rx="2" fill="#E1141A"/></svg>

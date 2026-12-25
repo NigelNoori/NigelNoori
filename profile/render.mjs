@@ -90,6 +90,12 @@ ${fontFacePromiseCache[text] || ""}
 @keyframes squareFade{0%{opacity:.22}16.66%{opacity:1}83.33%{opacity:1}95%{opacity:.22}100%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.s{animation:none!important}}
 text{font-family:JM,'JetBrains Mono',monospace}
+.heading{font-family:JM,'JetBrains Mono',monospace;font-size:22px;font-weight:700;letter-spacing:.8px}
+.title{font-family:JM,'JetBrains Mono',monospace;font-size:18px;font-weight:700;letter-spacing:.2px}
+.body{font-family:JM,'JetBrains Mono',monospace;font-size:15px;font-weight:400}
+.detail{font-family:JM,'JetBrains Mono',monospace;font-size:13px;font-weight:400}
+.caption{font-family:JM,'JetBrains Mono',monospace;font-size:12px;font-weight:400}
+.metric{font-family:JM,'JetBrains Mono',monospace;font-size:28px;font-weight:700}
 </style>
 <rect x="0" y="0" width="${width}" height="${height}" rx="3" fill="${face}" stroke="${palette.border}" stroke-width="2"/>
 ${body}</svg>`;
@@ -195,24 +201,24 @@ function headerBody(p, pixels, mode) {
     cursor += 175;
   }
   return `${avatar}${nameGrid}
-<text x="500" y="330" fill="${p.text}" font-size="24">${config.user.tagline}</text>
-<text x="500" y="365" fill="${p.secondary}" font-size="18">${config.user.subline}</text>`;
+<text class="title" x="500" y="330" fill="${p.text}" font-size="20">${config.user.tagline}</text>
+<text class="body" x="500" y="365" fill="${p.secondary}" font-size="16">${config.user.subline}</text>`;
 }
 
 function aboutBody(p) {
-  let body = `<text x="40" y="52" fill="${p.secondary}" font-size="18">$ git log --graph --oneline</text>`;
+  let body = `<text class="body" x="40" y="52" fill="${p.secondary}" font-size="16">$ git log --graph --oneline</text>`;
   config.about.forEach((commit, index) => {
     const y = 112 + index * 58;
     body += `<circle class="s" cx="74" cy="${y - 8}" r="7" fill="${p.text}"/>`;
     if (index < 2) body += `<rect x="71" y="${y - 1}" width="6" height="51" rx="1.5" fill="${p.border}"/>`;
-    body += `<text x="94" y="${y - 8}" fill="${p.text}" font-size="16">${commit.hash} ${commit.subject}: ${escapeXml(commit.message)}</text>
-<text x="94" y="${y + 17}" fill="${p.secondary}" font-size="13">${commit.date}</text>`;
+    body += `<text class="body" x="94" y="${y - 8}" fill="${p.text}" font-size="15">${commit.hash} ${commit.subject}: ${escapeXml(commit.message)}</text>
+<text class="detail" x="94" y="${y + 17}" fill="${p.secondary}" font-size="13">${commit.date}</text>`;
   });
   return body;
 }
 
 function stackBody(p) {
-  let body = `<text x="40" y="42" fill="${p.text}" font-size="20">TECH STACK</text>`;
+  let body = `<text class="heading" x="40" y="42" fill="${p.text}" font-size="22">TECH STACK</text>`;
   config.stack.forEach((name, index) => {
     const col = index % 8;
     const row = Math.floor(index / 8);
@@ -220,7 +226,7 @@ function stackBody(p) {
     const y = 64 + row * 92;
     body += `<rect class="s" ${stagger(index, col, row)} x="${x}" y="${y}" width="132" height="72" rx="3" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>
 ${iconMarkup(name, x + 10, y + 18, 28, p.text)}
-<text x="${x + 48}" y="${y + 34}" fill="${p.text}" font-size="13">${escapeXml(name)}</text>
+<text class="detail" x="${x + 48}" y="${y + 34}" fill="${p.text}" font-size="13">${escapeXml(name)}</text>
 <rect x="${x + 10}" y="${y + 55}" width="112" height="5" rx="1.5" fill="${p.levels[index % 5]}"/>`;
   });
   return body;
@@ -235,7 +241,7 @@ function statsBody(p) {
     ["Repos", data.repos]
   ];
   const max = Math.max(...values.map(([, value]) => value), 1);
-  let body = `<text x="36" y="42" fill="${p.text}" font-size="20">GITHUB STATS</text>
+  let body = `<text class="heading" x="36" y="42" fill="${p.text}" font-size="22">GITHUB STATS</text>
 <rect x="36" y="58" width="558" height="2" rx="1" fill="${p.border}"/>`;
   values.forEach(([label, value], index) => {
     const x = 55 + index * 112;
@@ -244,8 +250,8 @@ function statsBody(p) {
     for (let block = 0; block < blocks; block += 1) {
       body += `<rect class="s" ${stagger(index * 10 + block, index, block)} x="${x}" y="${260 - block * 22}" width="70" height="16" rx="2" fill="${p.levels[Math.min(4, Math.floor(block / 2))]}"/>`;
     }
-    body += `<text x="${x + 35}" y="${260 - blocks * 22 - 10}" fill="${p.text}" font-size="17" text-anchor="middle">${value}</text>
-<text x="${x + 35}" y="300" fill="${p.secondary}" font-size="13" text-anchor="middle">${label}</text>`;
+    body += `<text class="metric" x="${x + 35}" y="${260 - blocks * 22 - 10}" fill="${p.text}" font-size="20" text-anchor="middle">${value}</text>
+<text class="detail" x="${x + 35}" y="300" fill="${p.secondary}" font-size="13" text-anchor="middle">${label}</text>`;
   });
   return body;
 }
@@ -254,7 +260,7 @@ function languagesBody(p) {
   const langs = data.languages.slice(0, 6);
   const colors = ["#3178C6", "#F7DF1E", "#663399", "#89E051", "#3776AB", p.levels[2]];
   const squares = Array.from({ length: 100 }, (_, i) => i);
-  let body = `<text x="32" y="38" fill="${p.text}" font-size="20">LANGUAGES</text>`;
+  let body = `<text class="heading" x="32" y="38" fill="${p.text}" font-size="22">LANGUAGES</text>`;
   let cursor = 0;
   const assignments = [];
   langs.forEach((lang, index) => {
@@ -275,14 +281,14 @@ function languagesBody(p) {
   langs.forEach((lang, index) => {
     const y = 72 + index * 38;
     body += `<rect x="306" y="${y - 12}" width="12" height="12" rx="2" fill="${lang.color || colors[index]}"/>
-<text x="326" y="${y}" fill="${p.text}" font-size="13">${lang.name}</text>
-<text x="580" y="${y}" fill="${p.secondary}" font-size="13" text-anchor="end">${lang.percent}%</text>`;
+<text class="body" x="326" y="${y}" fill="${p.text}" font-size="14">${lang.name}</text>
+<text class="detail" x="580" y="${y}" fill="${p.secondary}" font-size="13" text-anchor="end">${lang.percent}%</text>`;
   });
   return body;
 }
 
 function streakBody(p) {
-  let body = `<text x="36" y="42" fill="${p.text}" font-size="20">CONTRIBUTION STREAK</text>`;
+  let body = `<text class="heading" x="36" y="42" fill="${p.text}" font-size="22">CONTRIBUTION STREAK</text>`;
   const days = data.contributionDays?.length ? data.contributionDays : Array.from({ length: 371 }, (_, i) => ({ contributionCount: (i * 7 + i % 3) % 11 }));
   const paths = p.levels.map(() => "");
   for (let week = 0; week < 53; week += 1) {
@@ -298,14 +304,14 @@ function streakBody(p) {
   });
   const x = 940;
   body += `<rect x="${x - 20}" y="58" width="2" height="174" fill="${p.border}"/>
-<text x="${x}" y="92" fill="${p.secondary}" font-size="13">TOTAL CONTRIBUTIONS</text>
-<text x="${x}" y="124" fill="${p.text}" font-size="28">${data.totalContributions}</text>
-<text x="${x}" y="158" fill="${p.secondary}" font-size="13">CURRENT STREAK</text>
-<text x="${x}" y="190" fill="${p.text}" font-size="24">${data.currentStreak} days</text>
-<text x="${x}" y="218" fill="${p.secondary}" font-size="12">${data.currentStreakRange}</text>
-<text x="${x + 180}" y="158" fill="${p.secondary}" font-size="13">LONGEST</text>
-<text x="${x + 180}" y="190" fill="${p.text}" font-size="24">${data.longestStreak} days</text>
-<text x="${x + 180}" y="218" fill="${p.secondary}" font-size="12">${data.longestStreakRange}</text>`;
+<text class="caption" x="${x}" y="92" fill="${p.secondary}" font-size="12">TOTAL CONTRIBUTIONS</text>
+<text class="metric" x="${x}" y="124" fill="${p.text}" font-size="30">${data.totalContributions}</text>
+<text class="caption" x="${x}" y="158" fill="${p.secondary}" font-size="12">CURRENT STREAK</text>
+<text class="metric" x="${x}" y="190" fill="${p.text}" font-size="24">${data.currentStreak} days</text>
+<text class="caption" x="${x}" y="218" fill="${p.secondary}" font-size="12">${data.currentStreakRange}</text>
+<text class="caption" x="${x + 180}" y="158" fill="${p.secondary}" font-size="12">LONGEST</text>
+<text class="metric" x="${x + 180}" y="190" fill="${p.text}" font-size="24">${data.longestStreak} days</text>
+<text class="caption" x="${x + 180}" y="218" fill="${p.secondary}" font-size="12">${data.longestStreakRange}</text>`;
   return body;
 }
 
@@ -314,14 +320,14 @@ function projectBody(p, project, index) {
   let body = `<rect class="s" ${stagger(index, 0, 0)} x="24" y="24" width="582" height="212" rx="3" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>
 <path d="M24 58H606" stroke="${p.border}" stroke-width="1"/>
 ${iconMarkup(project.language, 44, 38, 24, p.text)}
-<text x="78" y="54" fill="${p.text}" font-size="17">${project.name}</text>
+<text class="title" x="78" y="54" fill="${p.text}" font-size="18">${project.name}</text>
 <circle cx="80" cy="85" r="5" fill="${dot}"/>
-<text x="94" y="90" fill="${p.secondary}" font-size="12">${project.language}</text>
-<text x="44" y="130" fill="${p.text}" font-size="14">${escapeXml(project.description)}</text>`;
+<text class="caption" x="94" y="90" fill="${p.secondary}" font-size="13">${project.language}</text>
+<text class="body" x="44" y="130" fill="${p.text}" font-size="15">${escapeXml(project.description)}</text>`;
   project.tags.forEach((tag, tagIndex) => {
     const x = 44 + tagIndex * 172;
     body += `<rect class="s" ${stagger(tagIndex, tagIndex, index)} x="${x}" y="174" width="158" height="34" rx="2" fill="${p.levels[(tagIndex + index) % 5]}" fill-opacity=".18" stroke="${p.border}"/>
-<text x="${x + 79}" y="196" fill="${p.text}" font-size="12" text-anchor="middle">${escapeXml(tag)}</text>`;
+<text class="caption" x="${x + 79}" y="196" fill="${p.text}" font-size="13" text-anchor="middle">${escapeXml(tag)}</text>`;
   });
   return body;
 }
@@ -329,17 +335,17 @@ ${iconMarkup(project.language, 44, 38, 24, p.text)}
 function linkBody(p, link, index) {
   return `<rect class="s" ${stagger(index, index, 0)} x="0" y="0" width="410" height="80" rx="3" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>
 ${iconMarkup(link.name, 24, 24, 32, p.text)}
-<text x="70" y="34" fill="${p.text}" font-size="15">${link.name}</text>
-<text x="70" y="58" fill="${p.secondary}" font-size="13">${link.label}</text>
+<text class="body" x="70" y="34" fill="${p.text}" font-size="16">${link.name}</text>
+<text class="detail" x="70" y="58" fill="${p.secondary}" font-size="13">${link.label}</text>
 <rect x="378" y="24" width="8" height="32" rx="2" fill="${p.levels[index + 1]}"/>`;
 }
 
 function footerBody(p) {
-  let body = `<text x="40" y="46" fill="${p.text}" font-size="18">$ git push origin main</text>`;
+  let body = `<text class="title" x="40" y="46" fill="${p.text}" font-size="18">$ git push origin main</text>`;
   for (let i = 0; i < 20; i += 1) {
     body += `<rect class="s" ${stagger(i, i, 0)} x="${40 + i * 42}" y="70" width="34" height="16" rx="2" fill="${p.levels[Math.min(4, i / 5)]}"/>`;
   }
-  body += `<text x="970" y="83" fill="${p.secondary}" font-size="16">Everything up-to-date</text>`;
+  body += `<text class="body" x="970" y="83" fill="${p.secondary}" font-size="16">Everything up-to-date</text>`;
   return body;
 }
 
@@ -368,9 +374,9 @@ async function writePreview() {
   <title>Nigel Profile Card Preview</title>
   <style>
     :root{color-scheme:light dark}*{box-sizing:border-box}
-    body{margin:0;background:#fff;color:#1e0b0c;font-family:JetBrains Mono,monospace}
+    body{margin:0;background:#fff;color:#1e0b0c;font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-size:14px}
     body.dark{background:#0d0808;color:#fbf3ec}
-    .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fbf3ec;border-bottom:1px solid #ead3cc}
+    .toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fbf3ec;border-bottom:1px solid #ead3cc;font-size:13px;letter-spacing:.4px}
     body.dark .toolbar{background:#140a0b;border-color:#2e1a1c}
     button{border:1px solid #ead3cc;border-radius:3px;padding:8px 12px;background:#fbf3ec;font:inherit}body.dark button{border-color:#2e1a1c;background:#140a0b;color:#fbf3ec}
     main{max-width:1280px;margin:20px auto;padding:0 12px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,49%));justify-content:space-between;gap:16px 0}.row.projects{gap:16px}.links{display:grid;grid-template-columns:repeat(3,minmax(0,32%));justify-content:space-between}.card{margin:8px 0}.card img,.card picture{display:block;width:100%}.links img{width:100%}details{margin-top:24px;border:1px solid #ead3cc;padding:12px}body.dark details{border-color:#2e1a1c}

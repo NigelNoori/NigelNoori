@@ -6,15 +6,21 @@
 @keyframes squareFade{0%{opacity:.22}16.66%{opacity:1}83.33%{opacity:1}95%{opacity:.22}100%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){.s{animation:none!important}}
 text{font-family:JM,'JetBrains Mono',monospace}
+.heading{font-family:JM,'JetBrains Mono',monospace;font-size:22px;font-weight:700;letter-spacing:.8px}
+.title{font-family:JM,'JetBrains Mono',monospace;font-size:18px;font-weight:700;letter-spacing:.2px}
+.body{font-family:JM,'JetBrains Mono',monospace;font-size:15px;font-weight:400}
+.detail{font-family:JM,'JetBrains Mono',monospace;font-size:13px;font-weight:400}
+.caption{font-family:JM,'JetBrains Mono',monospace;font-size:12px;font-weight:400}
+.metric{font-family:JM,'JetBrains Mono',monospace;font-size:28px;font-weight:700}
 </style>
 <rect x="0" y="0" width="630" height="260" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
 <rect class="s" style="animation-delay:0.04s" x="24" y="24" width="582" height="212" rx="3" fill="#140A0B" stroke="#2E1A1C" stroke-width="2"/>
 <path d="M24 58H606" stroke="#2E1A1C" stroke-width="1"/>
 <g transform="translate(44 38) scale(1)" fill="#FBF3EC"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></g>
-<text x="78" y="54" fill="#FBF3EC" font-size="17">cinematic-portfolio</text>
+<text class="title" x="78" y="54" fill="#FBF3EC" font-size="18">cinematic-portfolio</text>
 <circle cx="80" cy="85" r="5" fill="#F7DF1E"/>
-<text x="94" y="90" fill="#A98F8B" font-size="12">JavaScript</text>
-<text x="44" y="130" fill="#FBF3EC" font-size="14">Interactive 3D cinematic portfolio with immersive motion</text><rect class="s" style="animation-delay:0.00s" x="44" y="174" width="158" height="34" rx="2" fill="#9A1218" fill-opacity=".18" stroke="#2E1A1C"/>
-<text x="123" y="196" fill="#FBF3EC" font-size="12" text-anchor="middle">Three.js</text><rect class="s" style="animation-delay:0.02s" x="216" y="174" width="158" height="34" rx="2" fill="#E1141A" fill-opacity=".18" stroke="#2E1A1C"/>
-<text x="295" y="196" fill="#FBF3EC" font-size="12" text-anchor="middle">GSAP</text><rect class="s" style="animation-delay:0.04s" x="388" y="174" width="158" height="34" rx="2" fill="#FF5A5E" fill-opacity=".18" stroke="#2E1A1C"/>
-<text x="467" y="196" fill="#FBF3EC" font-size="12" text-anchor="middle">WebGL</text></svg>
+<text class="caption" x="94" y="90" fill="#A98F8B" font-size="13">JavaScript</text>
+<text class="body" x="44" y="130" fill="#FBF3EC" font-size="15">Interactive 3D cinematic portfolio with immersive motion</text><rect class="s" style="animation-delay:0.00s" x="44" y="174" width="158" height="34" rx="2" fill="#9A1218" fill-opacity=".18" stroke="#2E1A1C"/>
+<text class="caption" x="123" y="196" fill="#FBF3EC" font-size="13" text-anchor="middle">Three.js</text><rect class="s" style="animation-delay:0.02s" x="216" y="174" width="158" height="34" rx="2" fill="#E1141A" fill-opacity=".18" stroke="#2E1A1C"/>
+<text class="caption" x="295" y="196" fill="#FBF3EC" font-size="13" text-anchor="middle">GSAP</text><rect class="s" style="animation-delay:0.04s" x="388" y="174" width="158" height="34" rx="2" fill="#FF5A5E" fill-opacity=".18" stroke="#2E1A1C"/>
+<text class="caption" x="467" y="196" fill="#FBF3EC" font-size="13" text-anchor="middle">WebGL</text></svg>
