@@ -48,8 +48,13 @@ function escapeXml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
+const customIconPaths = {
+  linkedin: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 .001-4.124 2.062 2.062 0 0 1-.001 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+};
+
 function iconPath(name) {
   const key = name.replace(/[^A-Za-z0-9]/g, "").toLowerCase();
+  if (customIconPaths[key]) return customIconPaths[key];
   const found = Object.entries(icons).find(([exportName]) => exportName.slice(2).toLowerCase() === key);
   return found?.[1]?.path || "";
 }
@@ -129,6 +134,15 @@ async function makeCard(name, width, height, mode, text, bodyFactory) {
   await writeFile(resolve(cardsDir, `${name}_${mode}.svg`), baseSvg(width, height, palette, body, text));
 }
 
+async function renderLinks() {
+  for (let index = 0; index < config.links.length; index += 1) {
+    const link = config.links[index];
+    const name = `card_link_${index + 1}`;
+    await makeCard(name, 410, 80, "light", `${link.name} ${link.label}`, (p) => linkBody(p, link, index));
+    await makeCard(name, 410, 80, "dark", `${link.name} ${link.label}`, (p) => linkBody(p, link, index));
+  }
+}
+
 async function renderAll() {
   const pixels = await avatarPixels();
   await makeCard("card_header", 1280, 420, "light", "NIGEL Full Stack Developer Calgary Canada Oculon Studio Cinematic Sites Backend Systems", (p) =>
@@ -161,12 +175,7 @@ async function renderAll() {
     await makeCard(name, 630, 260, "dark", text, (p) => projectBody(p, project, index));
   }
 
-  for (let index = 0; index < config.links.length; index += 1) {
-    const link = config.links[index];
-    const name = `card_link_${index + 1}`;
-    await makeCard(name, 410, 80, "light", `${link.name} ${link.label}`, (p) => linkBody(p, link, index));
-    await makeCard(name, 410, 80, "dark", `${link.name} ${link.label}`, (p) => linkBody(p, link, index));
-  }
+  await renderLinks();
 
   await makeCard("card_footer", 1280, 120, "light", "git push origin main Everything up-to-date", (p) => footerBody(p));
   await makeCard("card_footer", 1280, 120, "dark", "git push origin main Everything up-to-date", (p) => footerBody(p));
@@ -333,8 +342,10 @@ ${iconMarkup(project.language, 44, 38, 24, p.text)}
 }
 
 function linkBody(p, link, index) {
+  const iconName = link.name === "Email" ? "Gmail" : link.name;
+  const iconColor = link.name === "Email" ? "#EA4335" : link.name === "LinkedIn" ? "#0A66C2" : p.text;
   return `<rect class="s" ${stagger(index, index, 0)} x="0" y="0" width="410" height="80" rx="3" fill="${p.card}" stroke="${p.border}" stroke-width="2"/>
-${iconMarkup(link.name, 24, 24, 32, p.text)}
+${iconMarkup(iconName, 24, 24, 32, iconColor)}
 <text class="body" x="70" y="34" fill="${p.text}" font-size="16">${link.name}</text>
 <text class="detail" x="70" y="58" fill="${p.secondary}" font-size="13">${link.label}</text>
 <rect x="378" y="24" width="8" height="32" rx="2" fill="${p.levels[index + 1]}"/>`;
@@ -405,4 +416,8 @@ async function writePreview() {
   await writeFile(resolve(root, "profile/preview.html"), html);
 }
 
-await renderAll();
+if (process.argv.includes("--links-only")) {
+  await renderLinks();
+} else {
+  await renderAll();
+}
