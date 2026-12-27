@@ -34,53 +34,33 @@
   ],
   "projects": [
     {
-      "name": "oculon-studio",
-      "description": "Custom web experiences & AI agents for Calgary businesses",
+      "name": "OculonStudio",
+      "description": "Websites and AI assistants for Calgary small businesses",
       "language": "TypeScript",
-      "tags": ["Next.js", "Tailwind", "AI-Agents"]
+      "tags": ["Next.js", "Three.js", "PostgreSQL"]
     },
     {
-      "name": "epsilondot",
-      "description": "Responsive clothing brand platform for university & college students",
-      "language": "React",
-      "tags": ["Node.js", "Tailwind", "Express"]
+      "name": "Divein",
+      "description": "Cold-water scuba expedition site with trips, gear rentals and a booking flow",
+      "language": "TypeScript",
+      "tags": ["React", "Vite", "TypeScript"]
     },
     {
-      "name": "cinematic-portfolio",
-      "description": "Interactive 3D cinematic portfolio with immersive motion",
-      "language": "JavaScript",
-      "tags": ["Three.js", "GSAP", "WebGL"]
+      "name": "cryptography-project",
+      "description": "RSA, Diffie-Hellman and digital signatures built from scratch, no crypto libraries",
+      "language": "Python",
+      "tags": ["RSA", "Diffie-Hellman", "CLI"]
     },
     {
-      "name": "vps-devops-tools",
-      "description": "Automation scripts for VPS, VM provisioning, Bash, & server management",
-      "language": "Shell",
-      "tags": ["Bash", "Linux", "Docker"]
+      "name": "BattleShip",
+      "description": "Battleship game with a browser UI, a game server and three AI opponents",
+      "language": "C++",
+      "tags": ["Docker", "Servers", "AI"]
     }
   ],
   "links": [
     { "name": "GitHub", "label": "NigelNoori", "url": "https://github.com/NigelNoori" },
     { "name": "LinkedIn", "label": "nigelnoori", "url": "https://www.linkedin.com/in/nigelnoori" },
     { "name": "Email", "label": "nigelnoori@gmail.com", "url": "mailto:nigelnoori@gmail.com" }
-  ],
-  "sampleData": {
-    "commits": 438,
-    "pullRequests": 42,
-    "issues": 27,
-    "stars": 86,
-    "repos": 18,
-    "followers": 12,
-    "languages": [
-      { "name": "TypeScript", "percent": 38, "color": "#3178C6" },
-      { "name": "JavaScript", "percent": 29, "color": "#F7DF1E" },
-      { "name": "CSS", "percent": 14, "color": "#663399" },
-      { "name": "Shell", "percent": 10, "color": "#89E051" },
-      { "name": "Python", "percent": 6, "color": "#3776AB" },
-      { "name": "Other", "percent": 3, "color": "#7A5E5A" }
-    ],
-    "longestStreak": 18,
-    "currentStreak": 7,
-    "totalContributions": 1248,
-    "contributionDays": []
-  }
+  ]
 }
