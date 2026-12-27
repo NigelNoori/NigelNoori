@@ -6,15 +6,7 @@ const config = JSON.parse(await readFile(resolve(root, "profile/config.json"), "
 const token = process.env.GITHUB_TOKEN;
 
 if (!token) {
-  console.log("No GITHUB_TOKEN provided; using config.json sample data");
-  const data = {
-    ...config.sampleData,
-    longestStreakRange: "Nov 08 - Nov 25",
-    currentStreakRange: "Dec 14 - Dec 20"
-  };
-  await mkdir(resolve(root, "profile/data"), { recursive: true });
-  await writeFile(resolve(root, "profile/data/github.json"), JSON.stringify(data, null, 2));
-  process.exit(0);
+  throw new Error("GITHUB_TOKEN is missing; refusing to publish sample stats.");
 }
 
 const query = `
