@@ -203,11 +203,11 @@ function headerBody(p, pixels, mode) {
       for (let col = 0; col < 5; col += 1) {
         if (pattern[row][col] === "1") {
           const index = row * 5 + col;
-          nameGrid += `<rect class="s" ${stagger(index, cursor + col, row)} x="${cursor + col * 29}" y="${86 + row * 29}" width="26" height="26" rx="2" fill="${p.text}"/>`;
+          nameGrid += `<rect class="s" ${stagger(index, cursor + col, row)} x="${cursor + col * 24}" y="${96 + row * 24}" width="21" height="21" rx="2" fill="${p.text}"/>`;
         }
       }
     }
-    cursor += 175;
+    cursor += 145;
   }
   return `${avatar}${nameGrid}
 <text class="title" x="500" y="330" fill="${p.text}" font-size="20">${config.user.tagline}</text>
