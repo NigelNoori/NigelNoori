@@ -44,6 +44,9 @@ async function fontFace(text) {
   }
 }
 
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortRange = (range) => String(range).replace(/\d{4}-(\d\d)-(\d\d)/g, (_, month, day) => `${monthNames[Number(month) - 1]} ${Number(day)}`);
+
 function escapeXml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
@@ -255,7 +258,7 @@ function statsBody(p) {
   values.forEach(([label, value], index) => {
     const x = 55 + index * 112;
     const scaled = Math.log10(value + 1) / Math.log10(max + 1);
-    const blocks = Math.max(1, Math.min(8, Math.round(scaled * 8)));
+    const blocks = Math.max(1, Math.min(7, Math.round(scaled * 7)));
     for (let block = 0; block < blocks; block += 1) {
       body += `<rect class="s" ${stagger(index * 10 + block, index, block)} x="${x}" y="${260 - block * 22}" width="70" height="16" rx="2" fill="${p.levels[Math.min(4, Math.floor(block / 2))]}"/>`;
     }
@@ -317,10 +320,10 @@ function streakBody(p) {
 <text class="metric" x="${x}" y="124" fill="${p.text}" font-size="30">${data.totalContributions}</text>
 <text class="caption" x="${x}" y="158" fill="${p.secondary}" font-size="12">CURRENT STREAK</text>
 <text class="metric" x="${x}" y="190" fill="${p.text}" font-size="24">${data.currentStreak} days</text>
-<text class="caption" x="${x}" y="218" fill="${p.secondary}" font-size="12">${data.currentStreakRange}</text>
+<text class="caption" x="${x}" y="218" fill="${p.secondary}" font-size="12">${shortRange(data.currentStreakRange)}</text>
 <text class="caption" x="${x + 180}" y="158" fill="${p.secondary}" font-size="12">LONGEST</text>
 <text class="metric" x="${x + 180}" y="190" fill="${p.text}" font-size="24">${data.longestStreak} days</text>
-<text class="caption" x="${x + 180}" y="218" fill="${p.secondary}" font-size="12">${data.longestStreakRange}</text>`;
+<text class="caption" x="${x + 180}" y="218" fill="${p.secondary}" font-size="12">${shortRange(data.longestStreakRange)}</text>`;
   return body;
 }
 
