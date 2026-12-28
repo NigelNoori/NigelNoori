@@ -53,9 +53,9 @@
     },
     {
       "name": "BattleShip",
-      "description": "Battleship game with a browser UI, a game server and three AI opponents",
+      "description": "Full-stack Battleship: React UI, Node.js + SQLite API, C++ game server",
       "language": "C++",
-      "tags": ["Docker", "Servers", "AI"]
+      "tags": ["React", "Node.js", "SQLite"]
     }
   ],
   "links": [
