@@ -31,7 +31,7 @@ try {
 
 async function fontFace(text) {
   if (!jetBrains) return "";
-  const unique = [...new Set(text)].join("");
+  const unique = [...new Set(text + Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + "•·–—…")].join("");
   try {
     const subset = await subsetFont(jetBrains, unique, {
       targetFormat: "woff2",
